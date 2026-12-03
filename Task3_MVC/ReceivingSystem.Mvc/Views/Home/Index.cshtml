@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Головна";
+}
+
+<div class="py-3">
+    <h1 class="display-6">Система приймання товару</h1>
+    <p class="lead">Робоче місце приймальника: реєстрація партій товару, що надійшли на склад, і журнал документів приймання.</p>
+</div>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-primary" asp-controller="Receipts" asp-action="Index">Журнал приймання</a>
+        @* Кнопку бачать усі, хто увійшов: переглядач отримає «Доступ заборонено», і спробу буде записано в журнал *@
+        <a class="btn btn-primary" asp-controller="Receipts" asp-action="Create">Прийняти товар</a>
+    </div>
+}
+else
+{
+    <p><a class="btn btn-primary" asp-controller="Account" asp-action="Login">Увійти</a></p>
+}
+
+<h2 class="h5 mt-4">Демонстраційні облікові записи</h2>
+<table class="table table-sm w-auto">
+    <thead><tr><th>Логін</th><th>Пароль</th><th>Роль</th><th>Що може</th></tr></thead>
+    <tbody>
+        <tr><td>receiver</td><td>receiver123</td><td>Receiver</td><td>переглядати, приймати й редагувати</td></tr>
+        <tr><td>viewer</td><td>viewer123</td><td>Viewer</td><td>лише переглядати</td></tr>
+        <tr><td>admin</td><td>admin123</td><td>Admin</td><td>усе, видаляти документи, журнал відмов</td></tr>
+    </tbody>
+</table>

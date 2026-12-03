@@ -1,0 +1,20 @@
+@model ReceiptEditViewModel
+@{
+    ViewData["Title"] = "Прийняти товар";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="row">
+    <div class="col-lg-7">
+        <form asp-action="Create" method="post">
+            <partial name="_ReceiptForm" model="Model" />
+            <button type="submit" class="btn btn-primary">Зберегти</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Скасувати</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

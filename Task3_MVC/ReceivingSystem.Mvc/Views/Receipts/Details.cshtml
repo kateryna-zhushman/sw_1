@@ -1,0 +1,13 @@
+@model ReceiptDisplayViewModel
+@{
+    ViewData["Title"] = $"Документ приймання №{Model.Id}";
+}
+
+<h1>@ViewData["Title"]</h1>
+<partial name="_Details" model="Model" />
+
+<a asp-action="Index" class="btn btn-outline-secondary">До журналу</a>
+@if (User.IsInRole(AppRoles.Receiver) || User.IsInRole(AppRoles.Admin))
+{
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Змінити</a>
+}

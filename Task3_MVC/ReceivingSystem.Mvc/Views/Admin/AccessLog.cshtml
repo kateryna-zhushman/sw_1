@@ -1,0 +1,40 @@
+@model List<AccessLogEntryViewModel>
+@{
+    ViewData["Title"] = "Журнал відмов у доступі";
+}
+
+<h1>@ViewData["Title"]</h1>
+<p class="text-muted">Спроби користувачів відкрити сторінки, для яких у них немає ролі (останні @ReceivingSystem.Mvc.Controllers.AdminController.PageSize).</p>
+
+@if (Model.Count == 0)
+{
+    <p>Відмов у доступі ще не було.</p>
+}
+else
+{
+    <table class="table table-striped table-sm">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(m => m[0].OccurredAtUtc)</th>
+                <th>@Html.DisplayNameFor(m => m[0].Username)</th>
+                <th>@Html.DisplayNameFor(m => m[0].Roles)</th>
+                <th>@Html.DisplayNameFor(m => m[0].Method)</th>
+                <th>@Html.DisplayNameFor(m => m[0].Path)</th>
+                <th>@Html.DisplayNameFor(m => m[0].IpAddress)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var e in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(_ => e.OccurredAtUtc)</td>
+                    <td>@e.Username</td>
+                    <td>@e.Roles</td>
+                    <td>@e.Method</td>
+                    <td><code>@e.Path</code></td>
+                    <td>@e.IpAddress</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

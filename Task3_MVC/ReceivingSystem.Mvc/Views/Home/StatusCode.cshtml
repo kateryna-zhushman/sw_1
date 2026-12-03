@@ -1,0 +1,17 @@
+@model StatusCodeViewModel
+@{
+    ViewData["Title"] = Model.IsNotFound ? "Сторінку не знайдено" : $"Помилка {Model.StatusCode}";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (Model.IsNotFound)
+{
+    <p>Сторінки <code>@Model.OriginalPath</code> немає. Можливо, адресу введено з помилкою або документ уже видалено.</p>
+}
+else
+{
+    <p>Не вдалося обробити запит (код @Model.StatusCode).</p>
+}
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-primary">На головну</a>

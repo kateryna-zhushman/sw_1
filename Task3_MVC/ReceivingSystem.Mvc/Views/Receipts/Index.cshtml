@@ -1,0 +1,76 @@
+@model ReceiptIndexViewModel
+@{
+    ViewData["Title"] = "Журнал приймання";
+    var canEdit = User.IsInRole(AppRoles.Receiver) || User.IsInRole(AppRoles.Admin);
+    var canDelete = User.IsInRole(AppRoles.Admin);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">@ViewData["Title"]</h1>
+    @if (canEdit)
+    {
+        <a asp-action="Create" class="btn btn-primary">Прийняти товар</a>
+    }
+</div>
+
+@* GET-форма: значення поля потрапляє в рядок запиту (/Receipts?Search=молоко) *@
+<form method="get" asp-action="Index" class="d-flex gap-2 mb-3">
+    <input asp-for="Search" class="form-control" placeholder="Пошук: товар, категорія, постачальник, накладна, хто прийняв" />
+    <button type="submit" class="btn btn-outline-primary">Знайти</button>
+    @if (!string.IsNullOrWhiteSpace(Model.Search))
+    {
+        <a asp-action="Index" class="btn btn-outline-secondary">Скинути</a>
+    }
+</form>
+
+@if (Model.Receipts.Count == 0)
+{
+    <p>Документів приймання не знайдено.</p>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>@Html.DisplayNameFor(m => m.Receipts[0].ReceivedAt)</th>
+                <th>@Html.DisplayNameFor(m => m.Receipts[0].Product)</th>
+                <th>@Html.DisplayNameFor(m => m.Receipts[0].Category)</th>
+                <th class="text-end">@Html.DisplayNameFor(m => m.Receipts[0].Quantity)</th>
+                <th>@Html.DisplayNameFor(m => m.Receipts[0].Supplier)</th>
+                <th>@Html.DisplayNameFor(m => m.Receipts[0].InvoiceNumber)</th>
+                <th>@Html.DisplayNameFor(m => m.Receipts[0].ReceivedBy)</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Receipts)
+            {
+                <tr>
+                    <td>@r.Id</td>
+                    <td>@Html.DisplayFor(_ => r.ReceivedAt)</td>
+                    <td>@r.Product</td>
+                    <td>@r.Category</td>
+                    <td class="text-end">@r.Quantity</td>
+                    <td>@r.Supplier</td>
+                    <td>@r.InvoiceNumber</td>
+                    <td>@r.ReceivedBy</td>
+                    <td class="text-nowrap">
+                        <a asp-action="Details" asp-route-id="@r.Id">Деталі</a>
+                        @if (canEdit)
+                        {
+                            <span>|</span> <a asp-action="Edit" asp-route-id="@r.Id">Змінити</a>
+                        }
+                        @if (canDelete)
+                        {
+                            <span>|</span> <a asp-action="Delete" asp-route-id="@r.Id" class="text-danger">Видалити</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr><th colspan="4">Разом одиниць</th><th class="text-end">@Model.TotalQuantity</th><th colspan="4"></th></tr>
+        </tfoot>
+    </table>
+}

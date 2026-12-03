@@ -1,0 +1,20 @@
+@model ReceiptDisplayViewModel
+@* Спільна частина сторінок «Деталі» і «Видалення» *@
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.ReceivedAt)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.ReceivedAt)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Product)</dt>
+    <dd class="col-sm-9">@Model.Product</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Category)</dt>
+    <dd class="col-sm-9">@Model.Category</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Quantity)</dt>
+    <dd class="col-sm-9">@Model.Quantity</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Supplier)</dt>
+    <dd class="col-sm-9">@Model.Supplier</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.InvoiceNumber)</dt>
+    <dd class="col-sm-9">@Model.InvoiceNumber</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.ReceivedBy)</dt>
+    <dd class="col-sm-9">@Model.ReceivedBy</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Note)</dt>
+    <dd class="col-sm-9">@(Model.Note ?? "—")</dd>
+</dl>

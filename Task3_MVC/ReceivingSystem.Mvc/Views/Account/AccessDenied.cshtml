@@ -1,0 +1,13 @@
+@model AccessDeniedViewModel
+@{
+    ViewData["Title"] = "Доступ заборонено";
+}
+
+<h1 class="text-danger">Доступ заборонено</h1>
+<p>
+    Ви увійшли як <strong>@Model.Username</strong>@(string.IsNullOrEmpty(Model.Role) ? "" : $" (роль {Model.Role})"),
+    але сторінка <code>@Model.ReturnUrl</code> вимагає інших прав.
+</p>
+<p class="text-muted">Спробу доступу записано в журнал безпеки.</p>
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-primary">На головну</a>
